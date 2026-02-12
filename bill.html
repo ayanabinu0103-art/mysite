@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sweet Scoops Ice Cream Parlour</title>
+
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff9a9e, #fbc2eb, #ffdde1);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 30px;
+        border-radius: 15px;
+        width: 380px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        text-align: center;
+    }
+
+    h1 {
+        color: #ff1493;
+        margin-bottom: 10px;
+    }
+
+    p {
+        color: #555;
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    input {
+        width: 95%;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 8px;
+        border: 1px solid #ffb6c1;
+        outline: none;
+        font-size: 14px;
+    }
+
+    input:focus {
+        border-color: #ff1493;
+        box-shadow: 0 0 5px #ffb6c1;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        background: linear-gradient(to right, #ff1493, #ff69b4);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        margin-top: 10px;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: linear-gradient(to right, #ff69b4, #ff1493);
+        transform: scale(1.05);
+    }
+
+    table {
+        margin-top: 20px;
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+    }
+
+    th, td {
+        border: 1px solid #ffc0cb;
+        padding: 6px;
+    }
+
+    th {
+        background-color: #ff69b4;
+        color: white;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🍦 Sweet Scoops</h1>
+    <p>Welcome! Please enter your order details</p>
+
+    <input type="text" id="name" placeholder="Customer Name" required>
+    <input type="text" id="item" placeholder="Ice Cream Item" required>
+    <input type="number" id="bill" placeholder="Bill Amount" required>
+    <input type="date" id="date" required>
+
+    <button onclick="saveData()">Save Order</button>
+
+    <table id="dataTable">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Item</th>
+                <th>Bill</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+<script>
+function saveData() {
+    let name = document.getElementById("name").value;
+    let item = document.getElementById("item").value;
+    let bill = document.getElementById("bill").value;
+    let date = document.getElementById("date").value;
+
+    if (name === "" || item === "" || bill === "" || date === "") {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    let order = { name, item, bill, date };
+
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+    orders.push(order);
+    localStorage.setItem("orders", JSON.stringify(orders));
+
+    displayData();
+    document.querySelectorAll("input").forEach(input => input.value = "");
+}
+
+function displayData() {
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+    let tableBody = document.querySelector("#dataTable tbody");
+    tableBody.innerHTML = "";
+
+    orders.forEach(order => {
+        let row = `<tr>
+            <td>${order.name}</td>
+            <td>${order.item}</td>
+            <td>$${order.bill}</td>
+            <td>${order.date}</td>
+        </tr>`;
+        tableBody.innerHTML += row;
+    });
+}
+
+window.onload = displayData;
+</script>
+
+</body>
+</html>
+
